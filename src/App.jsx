@@ -1,29 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  Menu,
-  X,
-  ArrowUp,
-  ArrowUpRight,
-  Github,
-  Linkedin,
-  Instagram,
-  Mail,
-  Code2,
-  Server,
-  Smartphone,
-  Wrench,
-  GraduationCap,
-  Briefcase,
-  MapPin,
-  Sparkles,
-  ExternalLink,
-  BookOpen,
-  Layers,
-  Terminal,
-  ChevronRight,
-  CheckCircle2,
-  Cpu,
-} from 'lucide-react';
+  Menu, X, ArrowUp, ArrowUpRight, Mail, Globe, Camera, Share2, GitBranch,
+  Code2, Server, Smartphone, Wrench, GraduationCap, Briefcase, MapPin,
+  Sparkles, ExternalLink, BookOpen, Layers, Terminal, ChevronRight,
+  CheckCircle2, Cpu
+} from "lucide-react";
+
 
 // ============================================================================
 // CENTRALIZED PORTFOLIO DATA CONFIGURATION
@@ -961,7 +943,7 @@ export default function App() {
                           className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
                           title="GitHub Repository (placeholder)"
                         >
-                          <Github className="w-4 h-4" />
+                          <GitBranch className="w-4 h-4" />
                         </a>
                       </div>
                     </div>
@@ -1193,7 +1175,7 @@ export default function App() {
                   }}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/15 transition-colors"
                 >
-                  <Github className="w-4 h-4" />
+                  <GitBranch className="w-4 h-4" />
                   {selectedProject.githubUrl === '#'
                     ? 'Repository Link (Editable Placeholder)'
                     : 'View Repository'}
