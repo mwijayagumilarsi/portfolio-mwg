@@ -25,7 +25,6 @@ const portfolioData = {
     ],
     shortBio:
       'Lulusan Sistem Informasi yang berfokus pada pengembangan aplikasi web & mobile, teknologi pendidikan, serta pemanfaatan teknologi digital untuk menyelesaikan permasalahan nyata.',
-    // Replace with your local image path (e.g., './assets/profile.jpg') if desired
     profileImage: null,
   },
   about: {
@@ -104,7 +103,7 @@ const portfolioData = {
         'Sinkronisasi data real-time menggunakan Firebase Realtime Database',
         'Antarmuka mobile yang sederhana dan mudah digunakan oleh UMKM',
       ],
-      githubUrl: '#', // Replace with actual repository URL when available
+      githubUrl: '#',
       theme: 'blue-cyan',
     },
     {
@@ -121,7 +120,7 @@ const portfolioData = {
         'Fitur pencarian cepat referensi permasalahan fiqih',
         'Mengacu pada literatur kitab-kitab fiqih Syafi\'iyah',
       ],
-      githubUrl: '#', // Replace with actual repository URL when available
+      githubUrl: '#',
       theme: 'purple-blue',
     },
     {
@@ -138,7 +137,7 @@ const portfolioData = {
         'Edukasi pemanfaatan AI dan etika digital secara bijak',
         'Integrasi pembelajaran berbasis proyek dan teknologi interaktif',
       ],
-      githubUrl: '#', // Replace with actual repository URL when available
+      githubUrl: '#',
       theme: 'cyan-purple',
     },
   ],
@@ -179,7 +178,7 @@ const portfolioData = {
     title: "Let's Build Something Great Together.",
     description:
       "I'm always open to discussing technology, software development, collaboration, and new opportunities.",
-    email: 'mailto:hello@example.com', // Replace with your email
+    email: 'mailto:hello@example.com',
     socials: [
       {
         name: 'Email',
@@ -199,24 +198,20 @@ const portfolioData = {
         name: 'LinkedIn',
         handle: 'linkedin.com/in/username',
         url: 'https://linkedin.com',
-        icon: Linkedin,
+        icon: Share2,
         accent: 'hover:border-indigo-400/50 hover:shadow-indigo-500/20',
       },
       {
         name: 'Instagram',
         handle: '@username',
         url: 'https://instagram.com',
-        icon: Instagram,
+        icon: Camera,
         accent: 'hover:border-purple-400/50 hover:shadow-purple-500/20',
       },
     ],
   },
 };
 
-// ============================================================================
-// CUSTOM HOOK: Scroll Reveal Animation
-// Respects prefers-reduced-motion automatically via CSS classes
-// ============================================================================
 function useScrollReveal() {
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -240,9 +235,6 @@ function useScrollReveal() {
   return [ref, isVisible];
 }
 
-// ============================================================================
-// COMPONENT: Reusable Scroll Reveal Wrapper
-// ============================================================================
 function Reveal({ children, delay = 0, className = '' }) {
   const [ref, isVisible] = useScrollReveal();
   return (
@@ -258,9 +250,6 @@ function Reveal({ children, delay = 0, className = '' }) {
   );
 }
 
-// ============================================================================
-// COMPONENT: 3D Tilt Interactive Card
-// ============================================================================
 function TiltCard({ children, className = '' }) {
   const cardRef = useRef(null);
   const [transform, setTransform] = useState('perspective(1000px) rotateX(0deg) rotateY(0deg)');
@@ -294,9 +283,6 @@ function TiltCard({ children, className = '' }) {
   );
 }
 
-// ============================================================================
-// COMPONENT: Abstract Project Visual Thumbnail (Lightweight SVG/CSS Art)
-// ============================================================================
 function ProjectThumbnail({ theme, code }) {
   const configs = {
     'blue-cyan': {
@@ -323,7 +309,6 @@ function ProjectThumbnail({ theme, code }) {
 
   return (
     <div className={`relative h-48 w-full overflow-hidden rounded-t-2xl bg-gradient-to-br ${cfg.bg} border-b border-white/10`}>
-      {/* Subtle Grid Pattern */}
       <div
         className="absolute inset-0 opacity-20"
         style={{
@@ -332,11 +317,9 @@ function ProjectThumbnail({ theme, code }) {
           backgroundSize: '24px 24px',
         }}
       />
-      {/* Glowing Orb */}
       <div
         className={`absolute -top-8 -right-8 w-40 h-40 rounded-full blur-2xl ${cfg.glow} transition-transform duration-700 group-hover:scale-125`}
       />
-      {/* Center Futuristic Emblem */}
       <div className="relative h-full flex flex-col items-center justify-center p-6 transition-transform duration-500 group-hover:scale-105">
         <div className="p-4 rounded-2xl bg-white/5 border border-white/15 backdrop-blur-md shadow-2xl mb-3">
           <Icon className={`w-10 h-10 ${cfg.accent}`} />
@@ -349,33 +332,23 @@ function ProjectThumbnail({ theme, code }) {
   );
 }
 
-// ============================================================================
-// MAIN APPLICATION COMPONENT
-// ============================================================================
 export default function App() {
-  // Preloader state
   const [loading, setLoading] = useState(true);
-  // Navigation & Scroll states
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [showBackToTop, setShowBackToTop] = useState(false);
-  // Typing animation state
   const [roleIndex, setRoleIndex] = useState(0);
   const [typedText, setTypedText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
-  // Mouse glow position (desktop only)
   const [mousePos, setMousePos] = useState({ x: -300, y: -300 });
-  // Project modal state
   const [selectedProject, setSelectedProject] = useState(null);
 
-  // Preloader timeout
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 1200);
     return () => clearTimeout(timer);
   }, []);
 
-  // Scroll listener for Navbar glassmorphism, Active section, Back-to-top
   useEffect(() => {
     const sections = ['home', 'about', 'skills', 'projects', 'experience', 'contact'];
     const handleScroll = () => {
@@ -395,7 +368,6 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Typing animation effect
   useEffect(() => {
     const currentRole = portfolioData.brand.roles[roleIndex];
     const typeSpeed = isDeleting ? 45 : 85;
@@ -416,7 +388,6 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [typedText, isDeleting, roleIndex]);
 
-  // Subtle mouse-following glow effect
   useEffect(() => {
     const handleMouseMove = (e) => {
       setMousePos({ x: e.clientX, y: e.clientY });
@@ -425,7 +396,6 @@ export default function App() {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
-  // Smooth scroll helper
   const scrollToSection = (id) => {
     setMobileMenuOpen(false);
     const el = document.getElementById(id);
@@ -445,7 +415,6 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-[#080B14] text-slate-200 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
-      {/* Inline Keyframes & Typography Setup */}
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
         
@@ -482,9 +451,6 @@ export default function App() {
         }
       `}</style>
 
-      {/* ================================================================= */}
-      {/* PRELOADER                                                         */}
-      {/* ================================================================= */}
       <div
         className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#080B14] transition-all duration-700 ${
           loading ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
@@ -501,11 +467,7 @@ export default function App() {
         </p>
       </div>
 
-      {/* ================================================================= */}
-      {/* AMBIENT BACKGROUND, DIGITAL GRID & MOUSE GLOW                     */}
-      {/* ================================================================= */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        {/* Digital Grid */}
         <div
           className="absolute inset-0 opacity-[0.045]"
           style={{
@@ -514,12 +476,10 @@ export default function App() {
             backgroundSize: '48px 48px',
           }}
         />
-        {/* Ambient Glowing Orbs */}
         <div className="absolute -top-40 -left-40 w-[500px] h-[500px] rounded-full bg-blue-600/15 blur-[120px] animate-pulse-glow" />
         <div className="absolute top-1/3 -right-40 w-[450px] h-[450px] rounded-full bg-purple-600/15 blur-[120px] animate-pulse-glow" />
         <div className="absolute bottom-0 left-1/3 w-[400px] h-[400px] rounded-full bg-cyan-500/10 blur-[120px]" />
 
-        {/* Subtle Mouse-Following Glow (Desktop) */}
         <div
           className="hidden lg:block fixed w-[380px] h-[380px] rounded-full bg-cyan-500/10 blur-[90px] transition-transform duration-150 ease-out"
           style={{
@@ -528,9 +488,6 @@ export default function App() {
         />
       </div>
 
-      {/* ================================================================= */}
-      {/* NAVIGATION BAR                                                    */}
-      {/* ================================================================= */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
@@ -539,7 +496,6 @@ export default function App() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between">
-          {/* Logo */}
           <button
             onClick={() => scrollToSection('home')}
             className="flex items-center gap-2.5 group focus:outline-none"
@@ -557,7 +513,6 @@ export default function App() {
             </span>
           </button>
 
-          {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-1 p-1.5 rounded-full bg-white/[0.03] border border-white/10 backdrop-blur-md">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
@@ -577,7 +532,6 @@ export default function App() {
             })}
           </nav>
 
-          {/* Mobile Hamburger Button */}
           <button
             onClick={() => setMobileMenuOpen((v) => !v)}
             className="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-cyan-300 hover:border-cyan-400/40 transition-colors"
@@ -587,7 +541,6 @@ export default function App() {
           </button>
         </div>
 
-        {/* Mobile Drawer Menu */}
         <div
           className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
             mobileMenuOpen ? 'max-h-96 opacity-100 mt-3' : 'max-h-0 opacity-0'
@@ -614,19 +567,12 @@ export default function App() {
         </div>
       </header>
 
-      {/* ================================================================= */}
-      {/* MAIN CONTENT                                                      */}
-      {/* ================================================================= */}
       <main className="relative z-10">
-        {/* --------------------------------------------------------------- */}
-        {/* 1. HERO SECTION                                                 */}
-        {/* --------------------------------------------------------------- */}
         <section
           id="home"
           className="min-h-screen flex items-center pt-28 pb-20 px-5 sm:px-8 max-w-7xl mx-auto"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center w-full">
-            {/* Left Copy */}
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-cyan-400/25 backdrop-blur-md">
                 <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
@@ -643,7 +589,6 @@ export default function App() {
                 {portfolioData.brand.tagline}
               </p>
 
-              {/* Animated Typing Text */}
               <div className="flex items-center gap-2 font-mono text-sm sm:text-base text-slate-300 h-7">
                 <Terminal className="w-4 h-4 text-cyan-400 shrink-0" />
                 <span className="text-slate-400">&gt;</span>
@@ -655,7 +600,6 @@ export default function App() {
                 {portfolioData.brand.shortBio}
               </p>
 
-              {/* CTA Buttons */}
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <button
                   onClick={() => scrollToSection('projects')}
@@ -674,14 +618,10 @@ export default function App() {
               </div>
             </div>
 
-            {/* Right Abstract Futuristic Visual */}
             <div className="lg:col-span-5 flex items-center justify-center relative py-8">
               <div className="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
-                {/* Outer Rotating Dashed Ring */}
                 <div className="absolute inset-0 rounded-full border border-dashed border-cyan-400/30 animate-spin-slow" />
-                {/* Inner Rotating Ring */}
                 <div className="absolute inset-5 rounded-full border border-purple-400/30 border-t-cyan-300/70 animate-spin-reverse" />
-                {/* Core Glassmorphic Glowing Orb */}
                 <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full bg-gradient-to-br from-blue-500/25 via-cyan-400/15 to-purple-500/30 backdrop-blur-2xl border border-white/20 shadow-[0_0_80px_rgba(6,182,212,0.28)] flex flex-col items-center justify-center animate-float-slow">
                   <span className="font-display text-4xl font-extrabold tracking-widest bg-gradient-to-r from-blue-300 via-cyan-200 to-purple-300 bg-clip-text text-transparent">
                     {portfolioData.brand.initials}
@@ -691,14 +631,12 @@ export default function App() {
                   </span>
                 </div>
 
-                {/* Floating Code Snippet 1 */}
                 <div className="hidden sm:block absolute -top-2 -right-4 px-3.5 py-2 rounded-xl bg-[#0D1322]/90 border border-white/10 backdrop-blur-md shadow-xl animate-float-slow">
                   <code className="font-mono text-xs text-cyan-300">
                     const <span className="text-purple-300">focus</span> = <span className="text-emerald-300">'Innovation'</span>;
                   </code>
                 </div>
 
-                {/* Floating Code Snippet 2 */}
                 <div
                   className="hidden sm:block absolute -bottom-3 -left-6 px-3.5 py-2 rounded-xl bg-[#0D1322]/90 border border-white/10 backdrop-blur-md shadow-xl animate-float-slow"
                   style={{ animationDelay: '1.5s' }}
@@ -712,9 +650,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* --------------------------------------------------------------- */}
-        {/* 2. ABOUT ME                                                     */}
-        {/* --------------------------------------------------------------- */}
         <section id="about" className="py-24 px-5 sm:px-8 max-w-7xl mx-auto">
           <Reveal>
             <div className="flex flex-col items-start mb-12">
@@ -728,11 +663,9 @@ export default function App() {
           </Reveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Profile Avatar Frame */}
             <Reveal className="lg:col-span-4">
               <div className="p-[1.5px] rounded-3xl bg-gradient-to-br from-blue-500/50 via-cyan-400/30 to-purple-500/50 shadow-2xl">
                 <div className="rounded-[22px] bg-[#0B101D] p-8 flex flex-col items-center text-center">
-                  {/* Replace this block with <img src={...} /> when adding a local photo */}
                   <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-br from-blue-600/30 via-cyan-500/20 to-purple-600/30 border border-white/15 flex items-center justify-center mb-6 shadow-[0_0_40px_rgba(59,130,246,0.2)] overflow-hidden">
                     {portfolioData.brand.profileImage ? (
                       <img
@@ -753,14 +686,12 @@ export default function App() {
                     Informatics Teacher &amp; Developer
                   </p>
                   <p className="text-xs text-slate-500 font-mono mt-3">
-                    {/* Hint for easy replacement */}
                     Ciamis, West Java, Indonesia
                   </p>
                 </div>
               </div>
             </Reveal>
 
-            {/* Storytelling + Quote + Quick Info */}
             <div className="lg:col-span-8 space-y-6">
               <Reveal delay={100}>
                 <div className="p-6 sm:p-8 rounded-3xl bg-white/[0.03] border border-white/10 backdrop-blur-md space-y-4">
@@ -772,7 +703,6 @@ export default function App() {
                 </div>
               </Reveal>
 
-              {/* Personal Quote Glass Card */}
               <Reveal delay={180}>
                 <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-blue-500/10 via-cyan-500/10 to-purple-500/10 border border-cyan-400/20 backdrop-blur-md text-center">
                   <p
@@ -790,7 +720,6 @@ export default function App() {
                 </div>
               </Reveal>
 
-              {/* Quick Info Grid */}
               <Reveal delay={250}>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {portfolioData.about.quickInfo.map((info, idx) => {
@@ -820,9 +749,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* --------------------------------------------------------------- */}
-        {/* 3. TECHNICAL SKILLS                                             */}
-        {/* --------------------------------------------------------------- */}
         <section id="skills" className="py-24 px-5 sm:px-8 max-w-7xl mx-auto">
           <Reveal>
             <div className="flex flex-col items-start mb-12">
@@ -878,9 +804,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* --------------------------------------------------------------- */}
-        {/* 4. FEATURED PROJECTS                                            */}
-        {/* --------------------------------------------------------------- */}
         <section id="projects" className="py-24 px-5 sm:px-8 max-w-7xl mx-auto">
           <Reveal>
             <div className="flex flex-col items-start mb-12">
@@ -911,7 +834,6 @@ export default function App() {
                         {project.shortDesc}
                       </p>
 
-                      {/* Tech Badges */}
                       <div className="flex flex-wrap gap-2 mt-5">
                         {project.tech.map((t) => (
                           <span
@@ -923,7 +845,6 @@ export default function App() {
                         ))}
                       </div>
 
-                      {/* Actions */}
                       <div className="flex items-center gap-3 mt-6 pt-4 border-t border-white/10">
                         <button
                           onClick={() => setSelectedProject(project)}
@@ -954,9 +875,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* --------------------------------------------------------------- */}
-        {/* 5. EXPERIENCE & EDUCATION TIMELINE                              */}
-        {/* --------------------------------------------------------------- */}
         <section id="experience" className="py-24 px-5 sm:px-8 max-w-5xl mx-auto">
           <Reveal>
             <div className="flex flex-col items-start mb-12">
@@ -974,7 +892,6 @@ export default function App() {
               const Icon = item.icon;
               return (
                 <Reveal key={idx} delay={idx * 140} className="relative">
-                  {/* Glowing Timeline Node */}
                   <div
                     className={`absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-gradient-to-r ${item.color} ring-4 ring-[#080B14] shadow-[0_0_16px_rgba(6,182,212,0.6)]`}
                   />
@@ -1018,9 +935,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* --------------------------------------------------------------- */}
-        {/* 6. CONTACT SECTION                                              */}
-        {/* --------------------------------------------------------------- */}
         <section id="contact" className="py-24 px-5 sm:px-8 max-w-5xl mx-auto">
           <Reveal>
             <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-white/[0.04] via-white/[0.02] to-cyan-500/[0.05] border border-white/10 backdrop-blur-xl text-center">
@@ -1034,7 +948,6 @@ export default function App() {
                 {portfolioData.contact.description}
               </p>
 
-              {/* Social Links Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
                 {portfolioData.contact.socials.map((social) => {
                   const Icon = social.icon;
@@ -1074,9 +987,6 @@ export default function App() {
         </section>
       </main>
 
-      {/* ================================================================= */}
-      {/* FOOTER                                                            */}
-      {/* ================================================================= */}
       <footer className="relative z-10 border-t border-white/10 bg-[#06080F]/80 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-center sm:text-left">
@@ -1098,7 +1008,6 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Floating Back-to-Top Button */}
       <button
         onClick={() => scrollToSection('home')}
         aria-label="Scroll to top"
@@ -1111,9 +1020,6 @@ export default function App() {
         <ArrowUp className="w-5 h-5" />
       </button>
 
-      {/* ================================================================= */}
-      {/* PROJECT DETAILS MODAL                                             */}
-      {/* ================================================================= */}
       {selectedProject && (
         <div
           className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
@@ -1195,4 +1101,3 @@ export default function App() {
     </div>
   );
 }
-
