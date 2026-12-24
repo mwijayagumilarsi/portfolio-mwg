@@ -941,10 +941,10 @@ export default function App() {
               <span className="font-mono text-xs tracking-[0.25em] text-cyan-400 uppercase">
                 05 / Connect
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-3">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-3 text-center">
                 {portfolioData.contact.title}
               </h2>
-              <p className="text-slate-400 mt-4 max-w-xl mx-auto text-base sm:text-lg">
+              <p className="text-slate-400 mt-4 max-w-xl mx-auto text-base sm:text-lg text-center">
                 {portfolioData.contact.description}
               </p>
 
