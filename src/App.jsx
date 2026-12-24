@@ -192,7 +192,7 @@ const portfolioData = {
         name: 'GitHub',
         handle: 'github.com/username',
         url: 'https://github.com',
-        icon: Github,
+        icon: GitBranch,
         accent: 'hover:border-blue-400/50 hover:shadow-blue-500/20',
       },
       {
